@@ -3,6 +3,7 @@ import { BitsLesson } from './bits/BitsLesson.jsx'
 import { DeskLesson } from './desk/DeskLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
 import { SavingLesson } from './saving/SavingLesson.jsx'
+import { ShapesLesson } from './shapes/ShapesLesson.jsx'
 
 /**
  * The whole town, in street order.
@@ -65,6 +66,17 @@ export const LESSONS = [
     wall: '#e9f7e1',
     door: '#2c8a3e',
     component: AddingLesson,
+    locked: false,
+  },
+
+  {
+    id: 'shapes',
+    name: 'shapes',
+    icon: 'shapes',
+    colour: '#7a63d8',
+    wall: '#ece9ff',
+    door: '#5f4ab8',
+    component: ShapesLesson,
     locked: false,
   },
 
