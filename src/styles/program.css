@@ -64,3 +64,10 @@
   .inst svg{width:17px; height:17px}
   .program-run .btn{font-size:14px; padding:5px 12px 6px}
 }
+@media (min-width:820px){
+  .program-board{width:min(100%,520px)}
+  .program-strip{max-width:620px}
+  .inst{font-size:16px; padding:8px 15px 9px}
+  .inst svg{width:23px; height:23px}
+  .program-run .btn{font-size:19px; padding:9px 20px 10px}
+}

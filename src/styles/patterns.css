@@ -29,3 +29,9 @@
 .option:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(47,26,16,.8)}
 .option.dim{opacity:.4}
 .option.wrong{background:#ffdcd0; animation:optShake .4s ease-in-out}
+@media (min-width:820px){
+  :root{--tile:76px}
+  .pattern-board{max-width:760px; padding:28px}
+  .option{width:calc(var(--tile) + 22px)}
+  .pattern-gap{font-size:34px}
+}
