@@ -38,8 +38,11 @@ export function DeskLesson() {
   const [banner, setBanner] = useState(false)
   const [flash, flashFor] = useFlash()
 
+  const { screen } = useRouter()
   const filesRef = useRef(null)
   const sayTimer = useRef(0)
+  const screenRef = useRef(screen)
+  screenRef.current = screen
   const drag = useDragSpring({
     rootRef: filesRef,
     itemSelector: '.file',
@@ -164,7 +167,9 @@ export function DeskLesson() {
     setPicked(null)
     say('put everything away')
     clearTimeout(sayTimer.current)
-    sayTimer.current = setTimeout(() => say('drag a file to its folder'), 2200)
+    sayTimer.current = setTimeout(() => {
+      if (screenRef.current === 'desk') say('drag a file to its folder')
+    }, 2200)
   })
 
   useEffect(() => () => clearTimeout(sayTimer.current), [])

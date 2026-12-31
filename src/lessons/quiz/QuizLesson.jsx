@@ -41,7 +41,8 @@ export function QuizLesson() {
     setPicks({})
     setAnswered(false)
     setFinished(false)
-  }, [])
+    say('have a go')
+  }, [say])
 
   const finish = useCallback(() => {
     markDone('quiz')
