@@ -1,0 +1,65 @@
+/* ================= 3. SAVING STUFF ================= */
+#screen-save .stage{gap:8px}
+.save-board{
+  position:relative; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  padding:2px 0;
+}
+.sheet{
+  position:relative; width:min(100%,440px); aspect-ratio:1/1.05;
+  background:var(--paper); border:4px solid var(--ink); border-radius:12px;
+  box-shadow:0 9px 0 rgba(47,26,16,.75), inset 0 4px 0 rgba(255,255,255,.6);
+  transform:rotate(-1.2deg); overflow:hidden;
+}
+.sheet::after{
+  content:""; position:absolute; top:-4px; right:-4px; width:26px; height:26px;
+  background:linear-gradient(225deg, #ffd9a4 0 49%, rgba(0,0,0,0) 50%);
+  border-left:3px solid var(--ink); border-bottom:3px solid var(--ink); border-bottom-left-radius:5px;
+}
+.sheet canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:crosshair}
+.sheet-tag{
+  position:absolute; left:12px; bottom:8px; font-family:var(--font-mono); font-size:10px;
+  color:var(--ink-soft); opacity:.7; pointer-events:none;
+}
+.sheet.zap{animation:sheetZap .5s ease-in-out}
+@keyframes sheetZap{
+  0%{transform:rotate(-1.2deg) scale(1)}
+  30%{transform:rotate(1.6deg) scale(.97)}
+  60%{transform:rotate(-2deg) scale(1.01)}
+  100%{transform:rotate(-1.2deg) scale(1)}
+}
+.sheet.storing{animation:sheetStore .5s cubic-bezier(.4,1.2,.5,1)}
+@keyframes sheetStore{0%{transform:rotate(-1.2deg) scale(1)}45%{transform:rotate(-1.2deg) scale(.94,1.04)}100%{transform:rotate(-1.2deg) scale(1)}}
+.save-fly{
+  position:fixed; z-index:55; border:3px solid var(--ink); border-radius:8px; pointer-events:none;
+  background-color:var(--paper); background-size:cover; background-position:center;
+  box-shadow:0 8px 14px rgba(47,26,16,.3);
+}
+.power-flash{position:fixed; inset:0; z-index:50; background:#2a1206; opacity:0; pointer-events:none}
+.power-flash.on{animation:powerFlick .62s ease-in-out}
+@keyframes powerFlick{
+  0%{opacity:0} 12%{opacity:.92} 26%{opacity:.2} 40%{opacity:.88}
+  62%{opacity:.28} 100%{opacity:0}
+}
+.save-tools{display:flex; gap:10px; justify-content:center; align-items:center; padding:2px 0 4px; flex-wrap:wrap}
+.save-tools .btn{font-size:17px; padding:8px 18px 9px}
+.save-tools .btn svg{width:22px; height:22px}
+.drawer{
+  width:100%; max-width:520px; align-self:center;
+  position:relative; display:flex; align-items:center; gap:10px;
+  height:clamp(56px,9.5vh,76px); padding:7px 12px;
+  border:4px solid var(--ink); border-radius:14px;
+  background:linear-gradient(180deg, #e8a163 0%, #cf7f3a 100%);
+  box-shadow:0 6px 0 rgba(47,26,16,.72), inset 0 3px 0 rgba(255,255,255,.28);
+}
+.drawer-label{font-family:var(--font-display); font-size:clamp(13px,3vw,17px); flex:0 0 auto}
+.drawer-slot{flex:1; display:flex; align-items:center; gap:7px; height:100%; min-width:0}
+.drawer-empty{font-family:var(--font-ui); font-weight:700; font-size:12px; color:rgba(47,26,16,.55)}
+.drawer-thumb{
+  height:100%; aspect-ratio:1; background-color:var(--paper); border:3px solid var(--ink);
+  border-radius:6px; background-size:cover; background-position:center;
+  animation:thumbIn .45s cubic-bezier(.3,1.6,.5,1) both;
+}
+@keyframes thumbIn{from{transform:scale(.4) rotate(-14deg); opacity:0}to{transform:none; opacity:1}}
+.drawer.hit{animation:drawerHit .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drawerHit{0%{transform:none}35%{transform:scale(1.03,.94)}70%{transform:scale(.99,1.02)}100%{transform:none}}
+
