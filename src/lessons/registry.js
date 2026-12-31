@@ -1,6 +1,7 @@
 import { AddingLesson } from './adding/AddingLesson.jsx'
 import { BitsLesson } from './bits/BitsLesson.jsx'
 import { DeskLesson } from './desk/DeskLesson.jsx'
+import { PatternsLesson } from './patterns/PatternsLesson.jsx'
 import { ProgramLesson } from './program/ProgramLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
 import { SavingLesson } from './saving/SavingLesson.jsx'
@@ -92,6 +93,16 @@ export const LESSONS = [
     locked: false,
   },
 
+  {
+    id: 'patterns',
+    name: 'patterns',
+    icon: 'shapes',
+    colour: '#2f8fd8',
+    wall: '#e2f0fb',
+    door: '#1f6ba8',
+    component: PatternsLesson,
+    locked: false,
+  },
 ]
 
 export const unlockedLessons = () => LESSONS.filter((lesson) => !lesson.locked)
