@@ -1,0 +1,17 @@
+/* ---------- narrow / short screens ---------- */
+@media (max-height:720px){
+  .save-tools .btn{font-size:15px; padding:6px 14px 7px}
+  .drawer{height:52px}
+  .lamp{width:clamp(70px,20vw,104px)}
+  .switch-row{gap:3px}
+  .blk{width:clamp(22px,6.4vw,30px)}
+  .basket{min-height:78px}
+  .sum-chip{font-size:clamp(17px,4.8vw,26px); padding:4px 14px 6px}
+}
+@media (min-width:820px){
+  .sheet{width:min(100%,500px)}
+  .lamp{width:132px}
+  .sw{width:56px}
+  .basket-num{font-size:50px}
+}
+
