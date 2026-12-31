@@ -1,0 +1,119 @@
+/* ================= GAME ================= */
+#screen-game{gap:8px}
+.game-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.game-title{
+  font-family:var(--font-display); font-size:clamp(17px,3.4vw,24px); margin:0; letter-spacing:-.2px;
+}
+.stage{flex:1; display:flex; flex-direction:column; gap:10px; min-height:0; justify-content:center; position:relative}
+
+.buddy-row{display:flex; align-items:flex-end; gap:10px; padding-left:2px; position:relative; z-index:4; margin-bottom:-16px; height:clamp(74px,15.5vw,112px)}
+.buddy-row .buddy{width:clamp(66px,15vw,108px); filter:drop-shadow(0 3px 0 rgba(47,26,16,.14))}
+.buddy-row .bubble{margin-bottom:14px; min-height:46px; display:flex; align-items:center}
+
+.desk{
+  position:relative; flex:1 1 auto; min-height:clamp(240px,34vh,330px);
+  border:4px solid var(--ink); border-radius:24px;
+  background:
+    repeating-linear-gradient(90deg, rgba(47,26,16,.05) 0 3px, rgba(0,0,0,0) 3px 30px),
+    linear-gradient(180deg, #f3b877 0%, #e79c58 60%, #dc8f4c 100%);
+  box-shadow:0 9px 0 rgba(47,26,16,.75), inset 0 4px 0 rgba(255,255,255,.4);
+  padding:clamp(14px,2.4vw,22px);
+  display:flex; align-items:center; justify-content:center;
+}
+.files{display:flex; flex-wrap:wrap; gap:clamp(8px,1.7vw,18px); justify-content:center; align-items:center; width:100%}
+
+.file{
+  position:relative; flex:0 0 auto;
+  width:clamp(84px,28.5vw,150px); aspect-ratio:.8;
+  background:var(--paper); border:3px solid var(--ink); border-radius:9px;
+  box-shadow:0 4px 0 rgba(47,26,16,.8);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  transform:translateY(var(--dy,0px)) rotate(var(--tilt,0deg));
+  touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;
+  transition:box-shadow .16s;
+  will-change:transform;
+}
+.file::after{
+  content:""; position:absolute; top:-3px; right:-3px; width:20px; height:20px;
+  background:linear-gradient(225deg, #f3b877 0 49%, rgba(0,0,0,0) 50%);
+  border-left:3px solid var(--ink); border-bottom:3px solid var(--ink);
+  border-bottom-left-radius:4px;
+}
+.file svg{width:50%; height:auto; pointer-events:none}
+.file .fname{
+  font-family:var(--font-mono); font-size:clamp(9px,2.1vw,12px); color:var(--ink-soft);
+  letter-spacing:-.3px; pointer-events:none; max-width:92%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.file.picked{box-shadow:0 0 0 4px var(--sun), 0 6px 0 rgba(47,26,16,.8); transform:rotate(0) translateY(-10px) scale(1.06)}
+.file.dragging{
+  position:fixed !important; left:0 !important; top:0 !important; z-index:40; cursor:grabbing; margin:0;
+  box-shadow:0 22px 26px rgba(47,26,16,.28), 0 4px 0 rgba(47,26,16,.8);
+}
+.slot{flex:0 0 auto; visibility:hidden}
+
+/* ---- shelf of folders ---- */
+.shelf{
+  position:relative; display:flex; justify-content:center; align-items:flex-end;
+  gap:clamp(10px,3vw,34px); padding:0 6px 20px;
+}
+.shelf::after{
+  content:""; position:absolute; left:-2px; right:-2px; bottom:2px; height:15px; z-index:0;
+  background:linear-gradient(180deg, var(--wood) 0 45%, var(--wood-3) 45% 100%);
+  border:3px solid var(--ink); border-radius:7px;
+  box-shadow:0 5px 0 rgba(47,26,16,.65);
+}
+.folder{
+  position:relative; z-index:1; width:clamp(100px,27vw,186px);
+  display:flex; flex-direction:column; align-items:center;
+  touch-action:manipulation; transition:transform .16s cubic-bezier(.3,1.6,.5,1);
+}
+.folder .f-body{
+  position:relative; width:100%; aspect-ratio:1.18;
+  background:var(--fcd); border:3.5px solid var(--ink); border-radius:9px 12px 11px 11px;
+  box-shadow:0 5px 0 rgba(47,26,16,.8);
+}
+.folder .f-tab{
+  position:absolute; top:-13px; left:7%; width:46%; height:19px;
+  background:var(--fcd); border:3.5px solid var(--ink); border-bottom:0;
+  border-radius:9px 9px 0 0;
+}
+.folder .f-peek{
+  position:absolute; left:8%; right:8%; bottom:44%; height:42%;
+  display:flex; align-items:flex-end; justify-content:center; gap:3px; z-index:1; pointer-events:none;
+}
+.peek{
+  width:30%; height:78%; background:var(--paper); border:2.5px solid var(--ink); border-radius:3px;
+  background-image:linear-gradient(180deg, var(--pc,#ffc53d) 0 22%, rgba(0,0,0,0) 22%);
+  transform:rotate(var(--ptilt,0deg)) translateY(var(--pdy,0px));
+  animation:peekIn .38s cubic-bezier(.3,1.6,.5,1) both;
+}
+@keyframes peekIn{from{transform:translateY(30px) rotate(0); opacity:0}to{opacity:1}}
+.folder .f-front{
+  position:absolute; left:-3.5px; right:-3.5px; bottom:-3.5px; height:64%; z-index:2;
+  background:var(--fc); border:3.5px solid var(--ink); border-radius:5px 5px 11px 11px;
+  transform-origin:50% 100%; transition:transform .22s cubic-bezier(.3,1.5,.5,1);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.3);
+}
+.folder .f-front svg{width:30%; height:auto}
+.f-name{font-family:var(--font-display); font-size:clamp(11.5px,2.5vw,17px); line-height:1; color:var(--ink); margin-top:1px}
+.folder.hot .f-front{transform:rotateX(-30deg) translateY(-3px)}
+.folder.hot{transform:translateY(-8px) scale(1.04)}
+.folder.hit .f-body{animation:folderSquash .46s cubic-bezier(.3,1.5,.5,1)}
+@keyframes folderSquash{0%{transform:scale(1,1)}35%{transform:scale(1.1,.85)}70%{transform:scale(.96,1.06)}100%{transform:scale(1,1)}}
+.folder.nope .f-body{animation:folderShake .42s ease-in-out}
+@keyframes folderShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-4.5deg)}45%{transform:rotate(4.5deg)}70%{transform:rotate(-2deg)}}
+.folder.psst .f-body{animation:folderPsst .72s ease-in-out 2}
+@keyframes folderPsst{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+
+/* finish banner */
+.finish{
+  position:absolute; left:50%; top:46%; transform:translate(-50%,-50%) rotate(-2deg) scale(.82);
+  background:var(--paper); border:4px solid var(--ink); border-radius:20px;
+  padding:clamp(14px,3vw,20px) clamp(18px,4vw,28px) clamp(16px,3.4vw,22px); text-align:center; box-shadow:0 10px 0 rgba(47,26,16,.85);
+  opacity:0; pointer-events:none; transition:transform .42s cubic-bezier(.3,1.6,.5,1), opacity .3s; z-index:30; width:min(86%,340px);
+}
+.finish.show{opacity:1; transform:translate(-50%,-50%) rotate(-2deg) scale(1); pointer-events:auto}
+.finish h2{font-family:var(--font-display); font-size:clamp(24px,5.4vw,38px); margin:0 0 3px; line-height:1}
+.finish p{font-family:var(--font-ui); font-weight:700; font-size:13.5px; color:var(--ink-soft); margin:0 0 14px}
+
