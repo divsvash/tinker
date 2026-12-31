@@ -1,0 +1,5 @@
+/* ---------- fx layer ---------- */
+#fx{position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden}
+.bit{position:absolute; will-change:transform,opacity; border-radius:2px}
+.ring{position:absolute; border-radius:50%; border:4px solid var(--ink); opacity:.9}
+
