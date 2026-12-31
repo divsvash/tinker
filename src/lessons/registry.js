@@ -1,3 +1,4 @@
+import { BitsLesson } from './bits/BitsLesson.jsx'
 import { DeskLesson } from './desk/DeskLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
 import { SavingLesson } from './saving/SavingLesson.jsx'
@@ -41,6 +42,17 @@ export const LESSONS = [
     wall: '#e3f4f1',
     door: '#0b8579',
     component: SavingLesson,
+    locked: false,
+  },
+
+  {
+    id: 'bits',
+    name: 'bits + bytes',
+    icon: 'chip',
+    colour: '#e5407a',
+    wall: '#ffe4ec',
+    door: '#bd2b60',
+    component: BitsLesson,
     locked: false,
   },
 
