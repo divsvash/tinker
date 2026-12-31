@@ -1,5 +1,6 @@
 import { DeskLesson } from './desk/DeskLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
+import { SavingLesson } from './saving/SavingLesson.jsx'
 
 /**
  * The whole town, in street order.
@@ -29,6 +30,17 @@ export const LESSONS = [
     wall: '#ffeac8',
     door: '#e0a01c',
     component: QuizLesson,
+    locked: false,
+  },
+
+  {
+    id: 'saving',
+    name: 'saving stuff',
+    icon: 'save',
+    colour: '#12a89b',
+    wall: '#e3f4f1',
+    door: '#0b8579',
+    component: SavingLesson,
     locked: false,
   },
 
