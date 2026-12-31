@@ -1,0 +1,31 @@
+/* ================= 8. PATTERNS ================= */
+#screen-patterns .stage{gap:clamp(8px,2vh,16px); justify-content:center}
+:root{--tile:clamp(42px,11.5vw,62px)}
+.pattern-board{
+  align-self:center; width:100%; max-width:620px;
+  border:4px solid var(--ink); border-radius:20px; padding:clamp(12px,3vw,20px);
+  background:var(--paper); box-shadow:0 8px 0 rgba(47,26,16,.75);
+}
+.pattern-strip{display:flex; gap:clamp(4px,1.6vw,10px); align-items:center; justify-content:center; flex-wrap:wrap}
+.tile{width:var(--tile); aspect-ratio:1; display:grid; place-items:center}
+.tile svg{width:100%; height:100%; overflow:visible}
+.tile .body{stroke:var(--ink); stroke-width:6; stroke-linejoin:round}
+.pattern-gap{
+  width:var(--tile); aspect-ratio:1; display:grid; place-items:center;
+  border:3px dashed rgba(47,26,16,.5); border-radius:12px; background:rgba(255,244,221,.7);
+  font-family:var(--font-display); font-size:clamp(18px,5vw,28px); color:rgba(47,26,16,.45);
+}
+.pattern-gap.filled{border:3px solid var(--ink); background:var(--paper); animation:bubblePop .32s cubic-bezier(.3,1.6,.5,1)}
+.pattern-dots{display:flex; gap:7px; justify-content:center; margin-top:clamp(8px,2vh,14px)}
+.pattern-dots i{width:10px; height:10px; border-radius:50%; border:2.5px solid var(--ink); transition:background .2s}
+.pattern-dots i.on{background:var(--sun)}
+.pattern-dots i.done{background:var(--ink)}
+.pattern-options{display:flex; gap:clamp(8px,3vw,18px); justify-content:center; align-items:center}
+.option{
+  width:calc(var(--tile) + 18px); aspect-ratio:1; display:grid; place-items:center;
+  background:var(--paper); border:3px solid var(--ink); border-radius:16px;
+  box-shadow:0 4px 0 rgba(47,26,16,.8); transition:transform .1s, box-shadow .1s, opacity .2s;
+}
+.option:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(47,26,16,.8)}
+.option.dim{opacity:.4}
+.option.wrong{background:#ffdcd0; animation:optShake .4s ease-in-out}
