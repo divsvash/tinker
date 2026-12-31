@@ -1,3 +1,5 @@
+import { DeskLesson } from './desk/DeskLesson.jsx'
+
 /**
  * The whole town, in street order.
  *
@@ -7,6 +9,16 @@
  */
 
 export const LESSONS = [
+  {
+    id: 'desk',
+    name: 'tidy the desk',
+    icon: 'folderPhoto',
+    colour: '#ff6a3d',
+    wall: '#fff2d8',
+    door: '#d94f2b',
+    component: DeskLesson,
+    locked: false,
+  },
 
 ]
 
