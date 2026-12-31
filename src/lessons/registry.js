@@ -1,4 +1,5 @@
 import { DeskLesson } from './desk/DeskLesson.jsx'
+import { QuizLesson } from './quiz/QuizLesson.jsx'
 
 /**
  * The whole town, in street order.
@@ -17,6 +18,17 @@ export const LESSONS = [
     wall: '#fff2d8',
     door: '#d94f2b',
     component: DeskLesson,
+    locked: false,
+  },
+
+  {
+    id: 'quiz',
+    name: 'quick quiz',
+    icon: 'star',
+    colour: '#ffc53d',
+    wall: '#ffeac8',
+    door: '#e0a01c',
+    component: QuizLesson,
     locked: false,
   },
 
