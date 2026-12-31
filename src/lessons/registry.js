@@ -1,6 +1,7 @@
 import { AddingLesson } from './adding/AddingLesson.jsx'
 import { BitsLesson } from './bits/BitsLesson.jsx'
 import { DeskLesson } from './desk/DeskLesson.jsx'
+import { ProgramLesson } from './program/ProgramLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
 import { SavingLesson } from './saving/SavingLesson.jsx'
 import { ShapesLesson } from './shapes/ShapesLesson.jsx'
@@ -77,6 +78,17 @@ export const LESSONS = [
     wall: '#ece9ff',
     door: '#5f4ab8',
     component: ShapesLesson,
+    locked: false,
+  },
+
+  {
+    id: 'program',
+    name: 'a program',
+    icon: 'chip',
+    colour: '#e07a1f',
+    wall: '#ffeeda',
+    door: '#b85c11',
+    component: ProgramLesson,
     locked: false,
   },
 
