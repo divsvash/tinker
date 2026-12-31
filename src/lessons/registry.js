@@ -1,3 +1,4 @@
+import { AddingLesson } from './adding/AddingLesson.jsx'
 import { BitsLesson } from './bits/BitsLesson.jsx'
 import { DeskLesson } from './desk/DeskLesson.jsx'
 import { QuizLesson } from './quiz/QuizLesson.jsx'
@@ -53,6 +54,17 @@ export const LESSONS = [
     wall: '#ffe4ec',
     door: '#bd2b60',
     component: BitsLesson,
+    locked: false,
+  },
+
+  {
+    id: 'adding',
+    name: 'adding up',
+    icon: 'plus',
+    colour: '#3fae52',
+    wall: '#e9f7e1',
+    door: '#2c8a3e',
+    component: AddingLesson,
     locked: false,
   },
 
